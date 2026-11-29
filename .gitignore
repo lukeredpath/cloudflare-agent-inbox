@@ -15,3 +15,5 @@ brief*
 CLAUDE.local.md
 # Local tooling state
 .claude/
+# Files set aside instead of deleted (remote tools on the Mac cannot delete)
+.deleted/
