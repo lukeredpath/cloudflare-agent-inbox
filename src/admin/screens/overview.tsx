@@ -1,10 +1,11 @@
 import { useContext } from "preact/hooks";
+import { Empty, PageHead, PageSkeleton } from "../../design-system/index.ts";
 import { setLaneStatus } from "../actions.ts";
 import { Icon } from "../icons.tsx";
 import { timeAgo, formatFull, plural } from "../format.ts";
 import { OverviewContext } from "../overview-context.ts";
 import { to } from "../router.ts";
-import { Empty, LaneStatusPill, LoadError, PageHead, PageSkeleton, rowLink } from "../ui.tsx";
+import { LaneStatusPill, LoadError, rowLink } from "../ui.tsx";
 
 export function Overview() {
   const { data, error } = useContext(OverviewContext);
@@ -31,7 +32,7 @@ export function Overview() {
       {data.lanes.length === 0 ? (
         <section class="panel">
           <Empty
-            icon="lane"
+            icon={<Icon name="lane" />}
             title="No lanes yet"
             text="A lane gets its own address. Mail forwarded to that address is filed here for the agents you grant."
             action={

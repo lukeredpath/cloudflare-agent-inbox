@@ -1,7 +1,7 @@
 import { render } from "preact";
 import { App } from "./app.tsx";
-import { applyTheme, loadTheme } from "./theme.ts";
+import { colorScheme } from "./color-scheme.ts";
 import "./style.css";
 
-applyTheme(loadTheme());
+colorScheme.apply(colorScheme.load());
 render(<App />, document.getElementById("root")!);

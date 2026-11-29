@@ -1,13 +1,10 @@
+import { confirm, copyText, createStore, Panel, Pill, toast, useStore } from "../../design-system/index.ts";
 import type { CreatedIngestKey, LaneIngestView } from "../../worker/admin/types.ts";
 import { attempt, errorText } from "../actions.ts";
 import { post } from "../api.ts";
 import { refreshAll } from "../data.ts";
-import { confirm } from "../dialogs.tsx";
 import { formatDay, formatFull, timeAgo } from "../format.ts";
 import { Icon } from "../icons.tsx";
-import { createStore, useStore } from "../store.ts";
-import { copyText, toast } from "../toast.tsx";
-import { Panel, Pill } from "../ui.tsx";
 
 interface HeldSecret {
   lane: string;

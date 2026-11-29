@@ -1,10 +1,11 @@
 import { useMemo, useState } from "preact/hooks";
+import { Empty, PageHead, Pill, TableSkeleton } from "../../design-system/index.ts";
 import type { RejectionView } from "../../worker/admin/types.ts";
 import { useResource } from "../data.ts";
 import { formatFull, formatWhen, reasonLabel } from "../format.ts";
 import { Icon } from "../icons.tsx";
 import { to } from "../router.ts";
-import { Empty, LoadError, PageHead, Pill, TableSkeleton, Untrusted, UntrustedInline } from "../ui.tsx";
+import { LoadError, Untrusted, UntrustedInline } from "../ui.tsx";
 
 const BUCKETS = [
   ["all", "All"],
@@ -83,7 +84,7 @@ export function RejectionsScreen() {
           <TableSkeleton rows={6} />
         ) : shown.length === 0 ? (
           <Empty
-            icon="ban"
+            icon={<Icon name="ban" />}
             title={data.length === 0 ? "No rejections" : "No rejections match"}
             text={data.length === 0 ? "Nothing has been refused in the retained log." : "Try another bucket or reason."}
             tight

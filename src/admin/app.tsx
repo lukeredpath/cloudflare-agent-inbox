@@ -1,4 +1,4 @@
-import { DialogHost } from "./dialogs.tsx";
+import { DialogHost, Toasts } from "../design-system/index.ts";
 import { useRoute, type Route } from "./router.ts";
 import { AgentsScreen } from "./screens/agents.tsx";
 import { LaneFormScreen } from "./screens/lane-form.tsx";
@@ -8,7 +8,6 @@ import { MessagesScreen } from "./screens/messages.tsx";
 import { Overview } from "./screens/overview.tsx";
 import { RejectionsScreen } from "./screens/rejections.tsx";
 import { Shell } from "./shell.tsx";
-import { Toasts } from "./toast.tsx";
 import { NotFound } from "./ui.tsx";
 
 function Screen({ route }: { route: Route }) {

@@ -1,6 +1,6 @@
 import { useEffect } from "preact/hooks";
-import { Icon } from "./icons.tsx";
-import { createStore, useStore } from "./store.ts";
+import { Icon } from "./icon.tsx";
+import { createStore, useStore } from "../lib/store.ts";
 
 interface ToastItem {
   id: number;

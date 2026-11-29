@@ -1,16 +1,14 @@
 import { useContext, useEffect, useState } from "preact/hooks";
+import { confirm, copyText, createStore, Empty, Field, Modal, PageHead, PageSkeleton, Pill, toast, useStore } from "../../design-system/index.ts";
 import type { AgentView } from "../../worker/admin/types.ts";
 import { attempt } from "../actions.ts";
 import { ApiRequestError, post } from "../api.ts";
 import { refreshAll, useResource } from "../data.ts";
-import { confirm, Modal } from "../dialogs.tsx";
 import { formatDay } from "../format.ts";
 import { Icon } from "../icons.tsx";
 import { OverviewContext } from "../overview-context.ts";
 import { to } from "../router.ts";
-import { createStore, useStore } from "../store.ts";
-import { copyText, toast } from "../toast.tsx";
-import { Empty, Field, LoadError, PageHead, PageSkeleton, Pill } from "../ui.tsx";
+import { LoadError } from "../ui.tsx";
 import { newAgentRequested } from "./new-agent.ts";
 
 const NAME = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,39}$/;
@@ -190,7 +188,7 @@ export function AgentsScreen() {
         <PageSkeleton />
       ) : data.length === 0 ? (
         <section class="panel">
-          <Empty icon="agent" title="No agents yet" text="An agent is what reads a lane over MCP. Create one, then paste its token into the agent’s connector." />
+          <Empty icon={<Icon name="agent" />} title="No agents yet" text="An agent is what reads a lane over MCP. Create one, then paste its token into the agent’s connector." />
         </section>
       ) : (
         <section class="panel">

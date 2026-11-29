@@ -1,6 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import { createStore, useStore } from "./store.ts";
+import { createStore, useStore } from "../lib/store.ts";
 
 /** A native modal <dialog>: focus is trapped, Esc closes it, and the page behind is inert. */
 export function Modal({

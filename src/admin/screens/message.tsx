@@ -1,14 +1,13 @@
 import { useState } from "preact/hooks";
+import { confirm, copyText, PageHead, PageSkeleton, Panel } from "../../design-system/index.ts";
 import type { AttachmentView, MessageDetail } from "../../worker/admin/types.ts";
 import { attempt, errorText } from "../actions.ts";
 import { api, del, post, put } from "../api.ts";
 import { useResource } from "../data.ts";
-import { confirm } from "../dialogs.tsx";
 import { formatBytes, formatFull, plural } from "../format.ts";
 import { Icon } from "../icons.tsx";
 import { navigate, to } from "../router.ts";
-import { copyText } from "../toast.tsx";
-import { LoadError, MessageFlags, PageHead, PageSkeleton, Panel, ProcessedPill, Untrusted, UntrustedInline } from "../ui.tsx";
+import { LoadError, MessageFlags, ProcessedPill, Untrusted, UntrustedInline } from "../ui.tsx";
 
 type Body = { state: "hidden" } | { state: "loading" } | { state: "shown"; text: string } | { state: "failed"; message: string };
 

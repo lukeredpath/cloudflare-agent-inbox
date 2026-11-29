@@ -1,10 +1,10 @@
 import type { ComponentChildren } from "preact";
 import { useState } from "preact/hooks";
+import { describedBy, Field, FieldGroup, Modal, PageHead, PageSkeleton, toast } from "../../design-system/index.ts";
 import type { LaneDetail, LaneView } from "../../worker/admin/types.ts";
 import { errorText } from "../actions.ts";
 import { ApiRequestError, patch, post } from "../api.ts";
 import { refreshAll, useResource } from "../data.ts";
-import { Modal } from "../dialogs.tsx";
 import { Icon } from "../icons.tsx";
 import {
   COMMON_TYPES,
@@ -24,8 +24,7 @@ import {
   type RuleRow,
 } from "../lane-form-model.ts";
 import { navigate, to } from "../router.ts";
-import { toast } from "../toast.tsx";
-import { describedBy, Field, FieldGroup, LoadError, PageHead, PageSkeleton } from "../ui.tsx";
+import { LoadError } from "../ui.tsx";
 
 export function LaneFormScreen({ slug }: { slug: string | null }) {
   const { data, error } = useResource<LaneDetail>(slug ? `/api/lanes/${slug}` : null);

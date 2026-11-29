@@ -1,27 +1,14 @@
 import { useState } from "preact/hooks";
+import { confirm, copyText, Empty, PageHead, PageSkeleton, Panel, Pill, toast } from "../../design-system/index.ts";
 import type { LaneDetail } from "../../worker/admin/types.ts";
 import { attempt, errorText, setLaneStatus } from "../actions.ts";
 import { api, del, post, put } from "../api.ts";
 import { refreshAll, useResource } from "../data.ts";
-import { confirm } from "../dialogs.tsx";
 import { formatBytes, formatFull, formatWhen, plural, reasonLabel } from "../format.ts";
 import { Icon } from "../icons.tsx";
 import { navigate, to } from "../router.ts";
-import { copyText, toast } from "../toast.tsx";
 import { IngestKeysPanel, IngestSecretPanel } from "./lane-ingest.tsx";
-import {
-  Empty,
-  LaneStatusPill,
-  LoadError,
-  PageHead,
-  PageSkeleton,
-  Panel,
-  Pill,
-  ProcessedPill,
-  rowLink,
-  Untrusted,
-  UntrustedInline,
-} from "../ui.tsx";
+import { LaneStatusPill, LoadError, ProcessedPill, rowLink, Untrusted, UntrustedInline } from "../ui.tsx";
 
 function AddressPanel({ slug, masked, fresh }: { slug: string; masked: string; fresh: string | null }) {
   const [address, setAddress] = useState<string | null>(fresh);
@@ -196,7 +183,7 @@ export function LaneScreen({ slug }: { slug: string }) {
                 </table>
               </div>
             ) : (
-              <Empty icon="mail" title="No messages yet" text="Mail forwarded to this lane’s address appears here." />
+              <Empty icon={<Icon name="mail" />} title="No messages yet" text="Mail forwarded to this lane’s address appears here." />
             )}
           </Panel>
 

@@ -7,7 +7,7 @@
   "license": "MIT",
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p src/admin",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/admin && tsc --noEmit -p src/design-system && node scripts/design-system-boundary-cli.ts",
     "render-config": "node scripts/render-config-cli.ts",
     "pii-scan": "node scripts/pii-scan-cli.ts",
     "cli": "node src/cli/index.ts",

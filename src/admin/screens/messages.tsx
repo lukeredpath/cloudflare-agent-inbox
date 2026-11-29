@@ -1,11 +1,12 @@
 import { useContext, useMemo, useState } from "preact/hooks";
+import { Empty, PageHead, TableSkeleton } from "../../design-system/index.ts";
 import type { MessageListItem } from "../../worker/admin/types.ts";
 import { useResource } from "../data.ts";
 import { formatBytes, formatFull, formatWhen } from "../format.ts";
 import { Icon } from "../icons.tsx";
 import { OverviewContext } from "../overview-context.ts";
 import { navigate, to } from "../router.ts";
-import { Empty, LoadError, MessageFlags, PageHead, ProcessedPill, rowLink, TableSkeleton, UntrustedInline } from "../ui.tsx";
+import { LoadError, MessageFlags, ProcessedPill, rowLink, UntrustedInline } from "../ui.tsx";
 
 const STATUSES = [
   ["all", "All"],
@@ -129,10 +130,10 @@ export function MessagesScreen({ lane, status }: { lane: string; status: string 
             </div>
             {shown.length === 0 &&
               (data.length === 0 && !query ? (
-                <Empty icon="mail" title="No messages" text="Nothing matches these filters yet. Mail forwarded to a lane’s address appears here." tight />
+                <Empty icon={<Icon name="mail" />} title="No messages" text="Nothing matches these filters yet. Mail forwarded to a lane’s address appears here." tight />
               ) : (
                 <Empty
-                  icon="search"
+                  icon={<Icon name="search" />}
                   title="No messages match"
                   text="Nothing in the loaded list matches these filters."
                   tight

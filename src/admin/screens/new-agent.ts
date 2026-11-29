@@ -1,4 +1,4 @@
-import { createStore } from "../store.ts";
+import { createStore } from "../../design-system/index.ts";
 import { navigate, to } from "../router.ts";
 
 /** Asked for from the shortcut and the palette; the Agents screen opens its dialog when it sees this. */

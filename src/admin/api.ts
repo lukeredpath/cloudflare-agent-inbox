@@ -1,5 +1,5 @@
+import { createStore } from "../design-system/index.ts";
 import type { ApiError } from "../worker/admin/types.ts";
-import { createStore } from "./store.ts";
 
 export class ApiRequestError extends Error {
   status: number;

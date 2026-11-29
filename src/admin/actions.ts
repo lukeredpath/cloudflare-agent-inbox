@@ -1,7 +1,7 @@
+import { toast } from "../design-system/index.ts";
 import type { LaneStatus } from "../worker/admin/types.ts";
 import { ApiRequestError, put } from "./api.ts";
 import { refreshAll } from "./data.ts";
-import { toast } from "./toast.tsx";
 
 export const errorText = (e: unknown): string => (e instanceof ApiRequestError ? e.message : "Something went wrong.");
 

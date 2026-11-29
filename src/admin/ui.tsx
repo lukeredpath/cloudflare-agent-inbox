@@ -1,9 +1,13 @@
-import type { ComponentChildren } from "preact";
 import type { LaneStatus, MessageListItem } from "../worker/admin/types.ts";
+import { Empty, Pill, Untrusted as UntrustedBlock, UntrustedInline as UntrustedRun } from "../design-system/index.ts";
 import { ApiRequestError } from "./api.ts";
 import { refreshAll } from "./data.ts";
-import { Icon, type IconName } from "./icons.tsx";
+import { Icon } from "./icons.tsx";
 import { navigate, to } from "./router.ts";
+
+/*
+ * Agent Inbox's own components, built from the design system (src/design-system).
+ */
 
 /* ---------- Untrusted content ----------
  *
@@ -14,38 +18,13 @@ import { navigate, to } from "./router.ts";
 
 export const UNTRUSTED_LABEL = "From the email, untrusted";
 
-export function Untrusted({ text, label = UNTRUSTED_LABEL }: { text: string; label?: string }) {
-  return (
-    <div class="ut">
-      <div class="ut-label">
-        <Icon name="alert" />
-        {label}
-      </div>
-      <pre class="ut-body">{text}</pre>
-    </div>
-  );
-}
+export const Untrusted = ({ text, label = UNTRUSTED_LABEL }: { text: string; label?: string }) => <UntrustedBlock text={text} label={label} />;
 
-export function UntrustedInline({ text, truncate }: { text: string; truncate?: boolean }) {
-  return (
-    <span class={`uti${truncate ? " trunc" : ""}`} title={UNTRUSTED_LABEL}>
-      {text}
-    </span>
-  );
-}
+export const UntrustedInline = ({ text, truncate }: { text: string; truncate?: boolean }) => (
+  <UntrustedRun text={text} truncate={truncate} title={UNTRUSTED_LABEL} />
+);
 
 /* ---------- Pills ---------- */
-
-type Tone = "ok" | "warn" | "bad" | "info" | "mark" | "idle";
-
-export function Pill({ tone = "idle", plain, title, children }: { tone?: Tone; plain?: boolean; title?: string; children: ComponentChildren }) {
-  const cls = ["pill", tone !== "idle" && `pill-${tone}`, plain && "pill-plain"].filter(Boolean).join(" ");
-  return (
-    <span class={cls} title={title}>
-      {children}
-    </span>
-  );
-}
 
 export const LaneStatusPill = ({ status }: { status: LaneStatus }) =>
   status === "active" ? <Pill tone="ok">Active</Pill> : <Pill tone="warn">Paused</Pill>;
@@ -72,87 +51,12 @@ export function MessageFlags({ message }: { message: Pick<MessageListItem, "is_t
   );
 }
 
-/* ---------- Layout ---------- */
-
-export function PageHead({
-  title,
-  sub,
-  actions,
-  crumb,
-}: {
-  title: ComponentChildren;
-  sub?: ComponentChildren;
-  actions?: ComponentChildren;
-  crumb?: ComponentChildren;
-}) {
-  return (
-    <div class="page-head">
-      <div class="titles">
-        {crumb && <div class="crumb">{crumb}</div>}
-        <h1>{title}</h1>
-        {sub && <p class="sub">{sub}</p>}
-      </div>
-      {actions && <div class="actions">{actions}</div>}
-    </div>
-  );
-}
-
-export function Panel({
-  title,
-  meta,
-  action,
-  flush,
-  children,
-}: {
-  title?: ComponentChildren;
-  meta?: ComponentChildren;
-  action?: ComponentChildren;
-  flush?: boolean;
-  children: ComponentChildren;
-}) {
-  return (
-    <section class="panel">
-      {(title || meta || action) && (
-        <div class="panel-head">
-          <h2>{title}</h2>
-          {meta && <span class="meta">{meta}</span>}
-          {action}
-        </div>
-      )}
-      <div class={`panel-body${flush ? " flush" : ""}`}>{children}</div>
-    </section>
-  );
-}
-
-export function Empty({
-  icon,
-  title,
-  text,
-  action,
-  tight,
-}: {
-  icon: IconName;
-  title: string;
-  text: string;
-  action?: ComponentChildren;
-  tight?: boolean;
-}) {
-  return (
-    <div class={`empty${tight ? " tight" : ""}`}>
-      <span class="ic">
-        <Icon name={icon} />
-      </span>
-      <h3>{title}</h3>
-      <p>{text}</p>
-      {action}
-    </div>
-  );
-}
+/* ---------- States ---------- */
 
 export function NotFound() {
   return (
     <Empty
-      icon="search"
+      icon={<Icon name="search" />}
       title="Nothing at this address"
       text="The lane, message or page may have been deleted."
       action={
@@ -187,118 +91,8 @@ export function LoadError({ error, what }: { error: ApiRequestError; what: strin
   );
 }
 
-export function TableSkeleton({ rows = 4 }: { rows?: number }) {
-  return (
-    <table class="table" aria-busy="true">
-      <tbody>
-        {Array.from({ length: rows }, (_, i) => (
-          <tr key={i}>
-            <td>
-              <span class="skel w-md" />
-            </td>
-            <td>
-              <span class="skel w-sm" />
-            </td>
-            <td>
-              <span class="skel w-lg" />
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-export function PageSkeleton() {
-  return (
-    <div class="stack" aria-busy="true">
-      <section class="panel">
-        <TableSkeleton />
-      </section>
-      <section class="panel">
-        <TableSkeleton />
-      </section>
-    </div>
-  );
-}
-
 /** A row that opens its target on click, unless the click was on something interactive inside it. */
 export const rowLink = (hash: string) => (e: MouseEvent) => {
   if ((e.target as HTMLElement).closest("a,button,input,select")) return;
   navigate(hash);
 };
-
-/* ---------- Forms ---------- */
-
-export function Field({
-  id,
-  label,
-  hint,
-  error,
-  children,
-}: {
-  id: string;
-  label: ComponentChildren;
-  hint?: ComponentChildren;
-  error?: string;
-  children: ComponentChildren;
-}) {
-  return (
-    <div class={`field${error ? " invalid" : ""}`} data-field={id}>
-      <label for={`i-${id}`}>{label}</label>
-      {hint && (
-        <p class="hint" id={`h-${id}`}>
-          {hint}
-        </p>
-      )}
-      {children}
-      <p class="err" id={`e-${id}`} aria-live="polite">
-        {error && (
-          <>
-            <Icon name="alert" />
-            {error}
-          </>
-        )}
-      </p>
-    </div>
-  );
-}
-
-/** For controls made of several inputs, where a <label for> has nothing single to point at. */
-export function FieldGroup({
-  id,
-  label,
-  hint,
-  error,
-  children,
-}: {
-  id: string;
-  label: ComponentChildren;
-  hint?: ComponentChildren;
-  error?: string;
-  children: ComponentChildren;
-}) {
-  return (
-    <div class={`field${error ? " invalid" : ""}`} data-field={id} role="group" aria-labelledby={`l-${id}`}>
-      <span class="label" id={`l-${id}`}>
-        {label}
-      </span>
-      {hint && (
-        <p class="hint" id={`h-${id}`}>
-          {hint}
-        </p>
-      )}
-      {children}
-      <p class="err" id={`e-${id}`} aria-live="polite">
-        {error && (
-          <>
-            <Icon name="alert" />
-            {error}
-          </>
-        )}
-      </p>
-    </div>
-  );
-}
-
-export const describedBy = (id: string, hasHint: boolean): string => (hasHint ? `h-${id} e-${id}` : `e-${id}`);

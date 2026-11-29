@@ -1,6 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
+import { createStore, useStore } from "../design-system/index.ts";
 import { api, ApiRequestError } from "./api.ts";
-import { createStore, useStore } from "./store.ts";
 
 const version = createStore(0);
 
