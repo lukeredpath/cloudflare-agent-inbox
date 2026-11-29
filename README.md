@@ -176,6 +176,10 @@ holding synthetic data (`dev/seed.sql`). A dev-only entry (`src/dev/worker.ts`) 
 Cloudflare Access and is never part of a deployment. Seeded attachments have no stored
 files, so downloading them does not work. Details are in [docs/admin.md](docs/admin.md#local-development).
 
+The admin's styles and shared components are a small themeable design system in
+[`src/design-system`](src/design-system/README.md), kept free of Agent Inbox code so other apps
+can use it with their own theme. `npm run typecheck` also checks that boundary.
+
 The pre-commit hook scans for personal values using a denylist you keep
 outside the repository (`.pii-denylist`, which is git-ignored, or
 `~/.config/agent-inbox/denylist.txt`; one term per line). `npm run pii-scan --
