@@ -1,7 +1,0 @@
-/* Attention list: an icon, a line of text and an action per item. */
-.attn{list-style:none;margin:0;padding:0}
-.attn li{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-bottom:1px solid var(--line)}
-.attn li:last-child{border-bottom:0}
-.attn .ic{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;flex:none}
-.attn .ic.bad{background:var(--bad-bg);color:var(--bad-ink)}.attn .ic.warn{background:var(--warn-bg);color:var(--warn-ink)}.attn .ic.idle{background:var(--idle-bg);color:var(--idle-ink)}
-.attn .txt{flex:1;display:grid;gap:2px}

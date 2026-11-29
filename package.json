@@ -7,7 +7,7 @@
   "license": "MIT",
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p src/admin && tsc --noEmit -p src/design-system && node scripts/design-system-boundary-cli.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/admin",
     "render-config": "node scripts/render-config-cli.ts",
     "pii-scan": "node scripts/pii-scan-cli.ts",
     "cli": "node src/cli/index.ts",
@@ -21,6 +21,7 @@
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.8.3",
     "@cloudflare/workers-types": "^5.20261117.1",
+    "@lukeredpath/trestle": "github:lukeredpath/trestle#09d7efacdde62e99c199e3f7968649addedf03c8",
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^22.20.5",
     "playwright-core": "^1.65.1",
@@ -32,7 +33,8 @@
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
-    "workerd@1.20261116.1": true
+    "workerd@1.20261116.1": true,
+    "github:lukeredpath/trestle#09d7efacdde62e99c199e3f7968649addedf03c8": true
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

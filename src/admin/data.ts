@@ -1,5 +1,5 @@
 import { useEffect, useState } from "preact/hooks";
-import { createStore, useStore } from "../design-system/index.ts";
+import { createStore, useStore } from "@lukeredpath/trestle";
 import { api, ApiRequestError } from "./api.ts";
 
 const version = createStore(0);

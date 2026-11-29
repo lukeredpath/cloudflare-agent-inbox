@@ -1,12 +1,12 @@
 import type { LaneStatus, MessageListItem } from "../worker/admin/types.ts";
-import { Empty, Pill, Untrusted as UntrustedBlock, UntrustedInline as UntrustedRun } from "../design-system/index.ts";
+import { Empty, Pill, Untrusted as UntrustedBlock, UntrustedInline as UntrustedRun } from "@lukeredpath/trestle";
 import { ApiRequestError } from "./api.ts";
 import { refreshAll } from "./data.ts";
 import { Icon } from "./icons.tsx";
 import { navigate, to } from "./router.ts";
 
 /*
- * Agent Inbox's own components, built from the design system (src/design-system).
+ * Agent Inbox's own components, built from the Trestle design system.
  */
 
 /* ---------- Untrusted content ----------

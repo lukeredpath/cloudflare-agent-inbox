@@ -12,7 +12,7 @@ import {
   ThemePicker,
   useStore,
   type PaletteItem,
-} from "../design-system/index.ts";
+} from "@lukeredpath/trestle";
 import type { AgentView, OverviewView, SessionView } from "../worker/admin/types.ts";
 import { sessionExpired } from "./api.ts";
 import { colorScheme } from "./color-scheme.ts";

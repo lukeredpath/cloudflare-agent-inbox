@@ -1,5 +1,5 @@
 import { useMemo, useState } from "preact/hooks";
-import { Empty, PageHead, Pill, TableSkeleton } from "../../design-system/index.ts";
+import { Empty, PageHead, Pill, TableSkeleton } from "@lukeredpath/trestle";
 import type { RejectionView } from "../../worker/admin/types.ts";
 import { useResource } from "../data.ts";
 import { formatFull, formatWhen, reasonLabel } from "../format.ts";

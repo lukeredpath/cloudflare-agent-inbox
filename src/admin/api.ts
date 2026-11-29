@@ -1,4 +1,4 @@
-import { createStore } from "../design-system/index.ts";
+import { createStore } from "@lukeredpath/trestle";
 import type { ApiError } from "../worker/admin/types.ts";
 
 export class ApiRequestError extends Error {

@@ -1,6 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { useState } from "preact/hooks";
-import { describedBy, Field, FieldGroup, Modal, PageHead, PageSkeleton, toast } from "../../design-system/index.ts";
+import { describedBy, Field, FieldGroup, Modal, PageHead, PageSkeleton, toast } from "@lukeredpath/trestle";
 import type { LaneDetail, LaneView } from "../../worker/admin/types.ts";
 import { errorText } from "../actions.ts";
 import { ApiRequestError, patch, post } from "../api.ts";

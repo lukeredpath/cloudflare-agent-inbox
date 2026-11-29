@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "preact/hooks";
-import { confirm, copyText, createStore, Empty, Field, Modal, PageHead, PageSkeleton, Pill, toast, useStore } from "../../design-system/index.ts";
+import { confirm, copyText, createStore, Empty, Field, Modal, PageHead, PageSkeleton, Pill, toast, useStore } from "@lukeredpath/trestle";
 import type { AgentView } from "../../worker/admin/types.ts";
 import { attempt } from "../actions.ts";
 import { ApiRequestError, post } from "../api.ts";

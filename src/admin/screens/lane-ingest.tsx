@@ -1,4 +1,4 @@
-import { confirm, copyText, createStore, Panel, Pill, toast, useStore } from "../../design-system/index.ts";
+import { confirm, copyText, createStore, Panel, Pill, toast, useStore } from "@lukeredpath/trestle";
 import type { CreatedIngestKey, LaneIngestView } from "../../worker/admin/types.ts";
 import { attempt, errorText } from "../actions.ts";
 import { post } from "../api.ts";

@@ -1,5 +1,5 @@
 import { useState } from "preact/hooks";
-import { confirm, copyText, PageHead, PageSkeleton, Panel } from "../../design-system/index.ts";
+import { confirm, copyText, PageHead, PageSkeleton, Panel } from "@lukeredpath/trestle";
 import type { AttachmentView, MessageDetail } from "../../worker/admin/types.ts";
 import { attempt, errorText } from "../actions.ts";
 import { api, del, post, put } from "../api.ts";

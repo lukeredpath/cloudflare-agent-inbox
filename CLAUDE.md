@@ -62,18 +62,17 @@ Pushing, tagging and publishing are outward-facing: do them only when asked.
   `unzip.ts`, `mcp.ts` (agent tools), `share.ts`, `purge.ts` (cron), `index.ts` (host-based routing).
 - `src/worker/admin/`: the optional admin host: `access.ts` (Access JWT check), `index.ts` (headers, routing),
   `api.ts` and `routes/` (the JSON API), `views.ts` (core objects to JSON), `types.ts` (shared with the app).
-- `src/admin/`: the admin app (Preact + Vite, built into `dist/admin`). `style.css` loads the design system,
+- `src/admin/`: the admin app (Preact + Vite, built into `dist/admin`). `style.css` loads Trestle,
   then `theme.css` (Agent Inbox's colours), then the few app-only rules; `ui.tsx` holds the components
   that know about lanes and messages. `lane-form-model.ts` holds the lane form's pure rules (tested in
   `test/admin-lane-form.test.ts`).
-- `src/design-system/`: the admin's styles and shared components as a themeable library (see its README).
-  It must not import anything outside its directory, or any package but Preact; `npm run typecheck`
-  checks that, so it can be lifted out whole later.
+- The admin's design system is Trestle (`@lukeredpath/trestle`, its own repository). Change shared styles
+  and components there, then move the pinned version here.
 - `src/dev/worker.ts` and `wrangler.dev.jsonc`: local development only (`npm run dev`), never deployed.
 - `src/cli/`: `commands.ts` (logic), `program.ts` (commander wiring), `cloudflare.ts` and `node.ts`
   (the real API and terminal). Commands take a `CliContext`, so tests run them against local D1.
 - `migrations/`: D1 migrations, applied by `npm run deploy`.
-- `scripts/`: build-time tooling (`render-config`, `pii-scan`, `design-system-boundary`).
+- `scripts/`: build-time tooling (`render-config`, `pii-scan`).
 - `test/`: Vitest tests (run inside workerd); synthetic fixtures only.
 
 ## Design rules worth knowing
@@ -84,6 +83,6 @@ Pushing, tagging and publishing are outward-facing: do them only when asked.
 - Admin API fields that come from email are named `untrusted_*`; the admin app renders them only through
   `Untrusted` / `UntrustedInline` (`src/admin/ui.tsx`). Never use `dangerouslySetInnerHTML`, and no inline
   `style` or script (the CSP forbids them): a one-off becomes a class, in
-  `src/design-system/styles/utilities.css` if another app could use it, otherwise in `src/admin/style.css`.
+  Trestle's `utilities.css` if another app could use it, otherwise in `src/admin/style.css`.
 - Admin list and detail responses never include a message body; it has its own endpoint.
 - The CLI never prints bodies without `--show-body`; `test/cli.test.ts` has a sentinel test for it.

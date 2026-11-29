@@ -1,9 +1,0 @@
-/* Modal dialog (native <dialog>). */
-dialog.dlg{border:1px solid var(--line-strong);border-radius:var(--radius-l);padding:0;background:var(--surface);color:var(--ink);width:min(520px,calc(100vw - 24px));box-shadow:var(--pop-shadow)}
-dialog.dlg::backdrop{background:rgb(10 12 16/.45)}
-.dlg-head{padding:var(--s4) var(--s4) 0;display:grid;gap:var(--s2)}
-.dlg-head h2{font-size:16px}
-.dlg-body{padding:var(--s3) var(--s4);display:grid;gap:var(--s3)}
-.dlg-body ul{margin:0;padding-left:20px;display:grid;gap:4px}
-.dlg-foot{display:flex;justify-content:flex-end;gap:var(--s2);padding:var(--s3) var(--s4) var(--s4)}
-.consequence{border-left:3px solid var(--danger);padding-left:var(--s3)}

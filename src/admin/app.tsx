@@ -1,4 +1,4 @@
-import { DialogHost, Toasts } from "../design-system/index.ts";
+import { DialogHost, Toasts } from "@lukeredpath/trestle";
 import { useRoute, type Route } from "./router.ts";
 import { AgentsScreen } from "./screens/agents.tsx";
 import { LaneFormScreen } from "./screens/lane-form.tsx";

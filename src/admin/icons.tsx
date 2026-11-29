@@ -1,4 +1,4 @@
-import { baseIcons, defineIcons } from "../design-system/index.ts";
+import { baseIcons, defineIcons } from "@lukeredpath/trestle";
 
 /** The design system's icons plus the few that only Agent Inbox needs. */
 const PATHS = {

@@ -1,5 +1,5 @@
 import { useContext } from "preact/hooks";
-import { Empty, PageHead, PageSkeleton } from "../../design-system/index.ts";
+import { Empty, PageHead, PageSkeleton } from "@lukeredpath/trestle";
 import { setLaneStatus } from "../actions.ts";
 import { Icon } from "../icons.tsx";
 import { timeAgo, formatFull, plural } from "../format.ts";

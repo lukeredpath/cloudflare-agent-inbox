@@ -26,7 +26,6 @@
     "scripts"
   ],
   "exclude": [
-    "src/admin",
-    "src/design-system"
+    "src/admin"
   ]
 }

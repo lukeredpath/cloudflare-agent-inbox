@@ -1,9 +1,9 @@
 /*
- * Agent Inbox admin styles: the design system, the Agent Inbox theme on top of it, and the few rules
+ * Agent Inbox admin styles: the Trestle design system, the Agent Inbox theme on top of it, and the few rules
  * that only this app needs. No inline styles anywhere (the CSP forbids them), so a one-off that other
- * apps could use goes in src/design-system/styles/utilities.css, and one that only this app needs goes here.
+ * apps could use belongs in Trestle, and one that only this app needs goes here.
  */
-@import "../design-system/styles/index.css";
+@import "@lukeredpath/trestle/styles.css";
 @import "./theme.css";
 
 /* Attachments, with unzipped files indented under their archive */

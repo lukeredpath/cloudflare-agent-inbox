@@ -1,7 +1,0 @@
-/* Untrusted content: the one non-negotiable treatment */
-.ut{border:1.5px dashed var(--ut-line);background:var(--ut-bg);border-radius:var(--radius-s);color:var(--ut-ink);font-family:var(--font-mono);font-size:13px}
-.ut-label{display:flex;align-items:center;gap:6px;padding:4px 10px;border-bottom:1px dashed var(--ut-line);font:600 12px var(--font-ui);color:var(--ut-label)}
-.ut-label svg{width:13px;height:13px}
-.ut-body{margin:0;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:460px;overflow:auto;font:inherit;line-height:1.55}
-.uti{font-family:var(--font-mono);font-size:12.5px;background:var(--uti-bg);color:var(--ink);border:1px dashed var(--uti-line);border-radius:3px;padding:0 5px;overflow-wrap:anywhere;display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.uti.trunc{display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}

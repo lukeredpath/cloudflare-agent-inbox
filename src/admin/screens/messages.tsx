@@ -1,5 +1,5 @@
 import { useContext, useMemo, useState } from "preact/hooks";
-import { Empty, PageHead, TableSkeleton } from "../../design-system/index.ts";
+import { Empty, PageHead, TableSkeleton } from "@lukeredpath/trestle";
 import type { MessageListItem } from "../../worker/admin/types.ts";
 import { useResource } from "../data.ts";
 import { formatBytes, formatFull, formatWhen } from "../format.ts";

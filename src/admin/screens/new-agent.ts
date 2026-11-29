@@ -1,4 +1,4 @@
-import { createStore } from "../../design-system/index.ts";
+import { createStore } from "@lukeredpath/trestle";
 import { navigate, to } from "../router.ts";
 
 /** Asked for from the shortcut and the palette; the Agents screen opens its dialog when it sees this. */

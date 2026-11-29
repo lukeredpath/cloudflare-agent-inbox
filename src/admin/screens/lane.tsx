@@ -1,5 +1,5 @@
 import { useState } from "preact/hooks";
-import { confirm, copyText, Empty, PageHead, PageSkeleton, Panel, Pill, toast } from "../../design-system/index.ts";
+import { confirm, copyText, Empty, PageHead, PageSkeleton, Panel, Pill, toast } from "@lukeredpath/trestle";
 import type { LaneDetail } from "../../worker/admin/types.ts";
 import { attempt, errorText, setLaneStatus } from "../actions.ts";
 import { api, del, post, put } from "../api.ts";

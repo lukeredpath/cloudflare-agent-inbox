@@ -1,4 +1,4 @@
-import { toast } from "../design-system/index.ts";
+import { toast } from "@lukeredpath/trestle";
 import type { LaneStatus } from "../worker/admin/types.ts";
 import { ApiRequestError, put } from "./api.ts";
 import { refreshAll } from "./data.ts";

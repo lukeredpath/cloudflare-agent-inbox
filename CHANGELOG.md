@@ -5,6 +5,9 @@ changes. Each one is listed here.
 
 ## Unreleased
 
+- The admin's design system moved out of this repository into
+  [Trestle](https://github.com/lukeredpath/trestle). The admin looks the same.
+
 ### Added
 
 - An optional HTTP ingest endpoint, `POST /ingest/lanes/<slug>` on its own hostname
