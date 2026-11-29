@@ -216,7 +216,7 @@ export function MessageScreen({ id }: { id: string }) {
             {m.untrusted_original_from ? (
               <Untrusted text={m.untrusted_original_from} label="From header, untrusted" />
             ) : (
-              <span class="muted">Not forwarded: this message came directly.</span>
+              <span class="muted">Not relayed by a forwarder, so there is no separate original sender. The sender is the one shown above.</span>
             )}
           </Panel>
 
