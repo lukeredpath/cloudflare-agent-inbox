@@ -23,7 +23,8 @@ configure it**. Nothing changes for a deployment that does not.
   and revoke.
 - **Rejections:** the log, with an optional diagnostics view.
 - A command palette (`⌘K`), keyboard shortcuts (`?`), a skip link, light and dark themes,
-  and a layout that works on a phone, where messages and lanes become cards.
+  and a layout of two full-height panels (navigation and content) that works on a phone,
+  where it becomes a top bar with a menu and messages and lanes become cards.
 
 `secrets set`, `ingest-keys init` and `messages inject-test` stay in the CLI: setting a Worker
 secret needs a Cloudflare API token that the Worker should not hold.
@@ -129,7 +130,7 @@ npm run screenshots
 
 It starts its own copy of the dev stack, so stop `npm run dev` first (it needs ports 5173
 and 8799). The files are written to `site/screenshots/` as lossless WebP, one per colour
-scheme. Each picture is cropped to the page content, without the sidebar and header, using the
+scheme. Each picture is cropped to the page content, without the navigation panel, using the
 `clip` for it in `scripts/screenshots.ts`, so adjust that if a layout change moves things. Set
 `CHROMIUM_PATH` to use a browser you already have.
 

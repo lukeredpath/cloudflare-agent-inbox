@@ -237,13 +237,12 @@ export function Shell({ route, children }: { route: Route; children: ComponentCh
             Agent Inbox <small>admin</small>
           </Brand>
         }
-        bar={
-          <>
-            <PaletteButton onClick={() => setPalette(true)} />
-            <span class="who" title="Signed in through Cloudflare Access">
-              {session?.email ?? ""}
-            </span>
-          </>
+        layout="panels"
+        bar={<PaletteButton onClick={() => setPalette(true)} />}
+        account={
+          <span class="who" title="Signed in through Cloudflare Access">
+            {session?.email ?? ""}
+          </span>
         }
         nav={<Nav route={route} />}
       >

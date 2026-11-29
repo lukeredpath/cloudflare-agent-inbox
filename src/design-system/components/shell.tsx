@@ -3,22 +3,32 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { Icon } from "./icon.tsx";
 
 /**
- * The app frame: a skip button, a sticky top bar (menu button, brand, then `bar`), the side
+ * The app frame: a skip button, a top bar (menu button, brand, then `bar` and `account`), the side
  * navigation and the main column. Below 760px the navigation becomes a drop-down menu.
+ *
+ * `layout="panels"` drops the top bar on wider screens: the navigation and the main column become two
+ * full-height panels, with the brand and `bar` at the head of the navigation and `account` at its foot.
  *
  * `routeKey` should change whenever the screen changes: the menu closes, and (after the first
  * screen) focus moves to the main column and the page scrolls to the top.
  */
+export type ShellLayout = "bar" | "panels";
+
 export function AppShell({
+  layout = "bar",
   brand,
   bar,
+  account,
   nav,
   navLabel = "Main",
   routeKey,
   children,
 }: {
+  layout?: ShellLayout;
   brand: ComponentChildren;
   bar?: ComponentChildren;
+  /** Who is signed in, or similar. */
+  account?: ComponentChildren;
   nav: ComponentChildren;
   navLabel?: string;
   routeKey: string;
@@ -35,6 +45,7 @@ export function AppShell({
     else {
       main.current?.focus({ preventScroll: true });
       scrollTo(0, 0);
+      main.current?.scrollTo?.(0, 0); // the panels layout scrolls the main column, not the page
     }
   }, [routeKey]);
 
@@ -65,7 +76,7 @@ export function AppShell({
       <button class="btn skip" type="button" onClick={() => main.current?.focus()}>
         Skip to content
       </button>
-      <div class="shell">
+      <div class={layout === "panels" ? "shell panels" : "shell"}>
         <header class="topbar">
           <button
             ref={menuButton}
@@ -87,9 +98,17 @@ export function AppShell({
           {brand}
           <span class="spacer" />
           {bar}
+          {layout === "bar" && account}
         </header>
         <nav class={`sidenav${menu ? " open" : ""}`} id="nav" aria-label={navLabel}>
+          {layout === "panels" && (
+            <div class="sidenav-head">
+              {brand}
+              {bar}
+            </div>
+          )}
           {nav}
+          {layout === "panels" && account && <div class="sidenav-account">{account}</div>}
         </nav>
         <main class="main" id="main" tabIndex={-1} ref={main}>
           {children}

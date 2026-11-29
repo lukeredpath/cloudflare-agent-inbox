@@ -39,3 +39,24 @@
   .main{padding:var(--s4) var(--s4) 64px}
   h1{font-size:22px}
 }
+
+/*
+ * Panels layout (<AppShell layout="panels">): no top bar; the navigation and the main column are two
+ * rounded panels that fill the window's height on a slightly darker frame, and the main panel scrolls
+ * on its own. The brand and the top-bar items move to the head of the navigation panel, and the
+ * account line to its foot. Below 760px it is the same as the default layout.
+ */
+.sidenav-head,.sidenav-account{display:none}
+@media (min-width:761px){
+  .shell.panels{height:100vh;height:100dvh;min-height:0;grid-template-rows:minmax(0,1fr);gap:var(--shell-gap);padding:var(--shell-gap);background:var(--shell-frame)}
+  .shell.panels .topbar{display:none}
+  .shell.panels .sidenav,.shell.panels .main{position:static;height:auto;background:var(--shell-panel);border:1px solid var(--line);border-radius:var(--radius-xl);overflow:auto}
+  .shell.panels .sidenav{padding:var(--s4) var(--s2) var(--s3)}
+  .shell.panels .main{max-width:none;padding:var(--s5) clamp(16px,2.5vw,32px) 64px}
+  /* Sticky edges inside a scroll container stop at its padding, so pull the form foot down past it. */
+  .shell.panels .form-foot{background:var(--shell-panel);bottom:-64px}
+  .shell.panels .sidenav-head{display:grid;gap:var(--s4);padding:0 var(--s2) var(--s3)}
+  .shell.panels .sidenav-head .brand{padding:var(--s1) 0}
+  .shell.panels .sidenav-head .palette-btn{min-width:0;width:100%}
+  .shell.panels .sidenav-account{display:block;margin:var(--s2) var(--s2) 0;padding-top:var(--s3);border-top:1px solid var(--line);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}

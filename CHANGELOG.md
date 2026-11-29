@@ -34,6 +34,16 @@ changes. Each one is listed here.
   mail rule's own confirmation message from triggering the rule. Needs migration `0003_blocked_senders.sql`, applied
   by `npm run deploy`.
 
+### Changed
+
+- The admin interface fills the window as two rounded panels, navigation and content, with
+  no top bar: the brand and the `Go to…` button sit at the top of the navigation and the
+  signed-in address at its foot, and only the content panel scrolls. Phones keep the top bar
+  and drop-down menu.
+- The admin's styles and shared components now live in a self-contained design system,
+  `src/design-system` (see its README), with Agent Inbox's look as a theme on a neutral base.
+  Nothing else changes in how it looks or works.
+
 ## 0.3.0 (2026-11-20)
 
 ### Added

@@ -33,5 +33,6 @@
   --uti-bg:light-dark(#f0f1f3,#22262d);
   --uti-line:light-dark(#a3aab5,#5a626e);
   --skel:light-dark(#e7eaee,#242930);
+  --shell-frame:light-dark(#e6e9ed,#08090b);
   --mark:light-dark(#fbd135,rgb(251 209 53/.14));--mark-ink:light-dark(#2a1f14,#f1d56e);--mark-line:light-dark(transparent,rgb(251 209 53/.38));
 }

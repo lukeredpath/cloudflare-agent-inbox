@@ -48,7 +48,7 @@
   --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
 
   /* Shape and space */
-  --radius:6px;--radius-s:4px;--radius-l:10px;
+  --radius:6px;--radius-s:4px;--radius-l:10px;--radius-xl:14px;
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
   --control-h:34px;
   --pop-shadow:0 12px 40px light-dark(rgb(15 20 30/.18),rgb(0 0 0/.55));
@@ -56,4 +56,8 @@
   /* Shell */
   --shell-nav-w:220px;
   --shell-bar-h:48px;
+  /* Panels layout: the frame behind the two panels, the panels themselves, and the gap around them */
+  --shell-frame:light-dark(#e9e9ec,#09090b);
+  --shell-panel:var(--bg);
+  --shell-gap:10px;
 }

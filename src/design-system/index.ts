@@ -8,7 +8,7 @@ export { baseIcons, defineIcons } from "./components/icon.tsx";
 export { confirm, DialogHost, Modal, type ConfirmOptions } from "./components/modal.tsx";
 export { Empty, PageHead, PageSkeleton, Panel, TableSkeleton } from "./components/page.tsx";
 export { Pill, type Tone } from "./components/pill.tsx";
-export { AppShell, Brand, NavFoot, NavGroup, NavLink } from "./components/shell.tsx";
+export { AppShell, Brand, NavFoot, NavGroup, NavLink, type ShellLayout } from "./components/shell.tsx";
 export { ThemePicker } from "./components/theme-picker.tsx";
 export { copyText, toast, Toasts } from "./components/toast.tsx";
 export { UNTRUSTED, Untrusted, UntrustedInline } from "./components/untrusted.tsx";

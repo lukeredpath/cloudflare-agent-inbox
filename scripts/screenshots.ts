@@ -30,13 +30,13 @@ interface Shot {
 }
 
 const SHOTS: Shot[] = [
-  { name: "overview", hash: "#overview", height: 820, ready: "text=Needs attention", clip: { x: 244, y: 64, width: 1020, height: 736 } },
+  { name: "overview", hash: "#overview", height: 820, ready: "text=Needs attention", clip: { x: 265, y: 27, width: 988, height: 736 } },
   {
     name: "message",
     hash: "#messages/01DEV0000000000000000MSG04",
     height: 900,
     ready: "text=Body not loaded",
-    clip: { x: 244, y: 64, width: 1020, height: 598 },
+    clip: { x: 265, y: 27, width: 988, height: 598 },
     // The body is only fetched on request, so the picture shows it being asked for.
     prepare: async (page) => {
       await page.getByRole("button", { name: "Show body" }).click();
