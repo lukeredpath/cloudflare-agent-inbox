@@ -183,7 +183,8 @@ can use it with their own theme. `npm run typecheck` also checks that boundary.
 The pre-commit hook scans for personal values using a denylist you keep
 outside the repository (`.pii-denylist`, which is git-ignored, or
 `~/.config/agent-inbox/denylist.txt`; one term per line). `npm run pii-scan --
---history` scans every commit. CI runs
+--history` scans every commit. The one exception it makes is the design system's own
+package and repository name (`ALLOWED_REFERENCES` in `scripts/pii-scan.ts`). CI runs
 [gitleaks](https://github.com/gitleaks/gitleaks) on every push.
 
 ## Licence

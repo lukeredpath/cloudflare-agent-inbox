@@ -20,7 +20,9 @@ Run `npm test` and `npm run typecheck` before every commit. Node comes from
 
 - **No personal values anywhere in the repo**: no real domains, addresses,
   Cloudflare account/zone/D1/R2 ids, lane names or tokens, in code, tests, docs,
-  comments or config. Use `example.com` and made-up senders.
+  comments or config. Use `example.com` and made-up senders. The one exception is the design
+  system's package and repository name (`ALLOWED_REFERENCES` in `scripts/pii-scan.ts`); don't add to it
+  without asking.
 - **No real emails as fixtures**, not even redacted. Fixtures are synthetic.
 - **Lanes are data, not code.** Nothing in the repo names a particular merchant,
   employer or agent product, except as generic examples in the README.
