@@ -1,6 +1,8 @@
 -- Synthetic data for local development (`npm run dev`) and the screenshots on the website
 -- (`npm run screenshots`). Nothing here is real: example.com addresses, made-up senders and
 -- invented files. Timestamps are relative to now, so the data always looks recent.
+DELETE FROM ingest_keys;
+DELETE FROM settings;
 DELETE FROM shares;
 DELETE FROM attachments;
 DELETE FROM messages;
