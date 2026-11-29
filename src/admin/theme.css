@@ -1,0 +1,37 @@
+/*
+ * Agent Inbox theme, on top of the design system's neutral base (src/design-system).
+ *
+ * VOICE   calm, clinical operator console; dense, quiet, nothing decorative
+ * IDEA    a post room's sorting frame: chrome is neutral, anything from outside arrives in a marked tray
+ * COLOUR  graphite on white / near-black; one blue for action; amber only for untrusted content;
+ *         the website's lemon highlighter, only to mark what is unread (solid in light, a faint wash in dark)
+ * TYPE    system UI stack for chrome, system mono for anything from an email or a secret
+ *
+ * Only colours are set here: type, spacing, radii and the shell use the base values.
+ */
+:root{
+  --bg:light-dark(#f6f7f8,#0f1114);
+  --surface:light-dark(#ffffff,#171a1f);
+  --surface-2:light-dark(#f0f2f4,#1e2228);
+  --ink:light-dark(#15181d,#e7e9ed);
+  --muted:light-dark(#566070,#9ba3b0);
+  --line:light-dark(#e1e4e8,#2a2f37);
+  --line-strong:light-dark(#c9ced6,#3a414c);
+  --accent:light-dark(#1f4fd1,#8db0ff);
+  --accent-ink:light-dark(#ffffff,#0c1730);
+  --accent-soft:light-dark(#e8eefc,#1a2540);
+  --focus:light-dark(#1f4fd1,#a9c3ff);
+  --ok-bg:light-dark(#e3f4e8,#132a1c);--ok-ink:light-dark(#17602f,#8fdba7);
+  --warn-bg:light-dark(#fbefd9,#2d2311);--warn-ink:light-dark(#7a4a00,#f0c674);
+  --bad-bg:light-dark(#fbe5e5,#341617);--bad-ink:light-dark(#a3191f,#ff9d9d);
+  --idle-bg:light-dark(#eceef1,#262b33);--idle-ink:light-dark(#475162,#b5bcc7);
+  --danger:light-dark(#b4232a,#ff8a8a);--danger-ink:light-dark(#ffffff,#2a0b0c);
+  --ut-bg:light-dark(#fff8e8,#1f1a0f);
+  --ut-line:light-dark(#b07d12,#a8812c);
+  --ut-ink:light-dark(#3a2a05,#f1e3c2);
+  --ut-label:light-dark(#7a5400,#e0b862);
+  --uti-bg:light-dark(#f0f1f3,#22262d);
+  --uti-line:light-dark(#a3aab5,#5a626e);
+  --skel:light-dark(#e7eaee,#242930);
+  --mark:light-dark(#fbd135,rgb(251 209 53/.14));--mark-ink:light-dark(#2a1f14,#f1d56e);--mark-line:light-dark(transparent,rgb(251 209 53/.38));
+}

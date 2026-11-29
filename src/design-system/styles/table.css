@@ -1,0 +1,47 @@
+/* Tables. `.stack-sm` turns rows into labelled lines on phones; `.cards` turns them into cards. */
+.table-wrap{overflow-x:auto}
+.table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.table th{position:sticky;top:0;background:var(--surface);text-align:left;font-weight:600;font-size:12px;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.table td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.table tr:last-child td{border-bottom:0}
+.table tbody tr.clickable{cursor:pointer}
+.table tbody tr.clickable:hover td{background:var(--surface-2)}
+.table th.num,.table td.num{text-align:right}
+.sort{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+.sort:focus-visible{outline:2px solid var(--focus)}
+.sort[aria-sort]::after{content:"";border:4px solid transparent;border-top-color:currentColor;margin-top:4px}
+.sort[aria-sort=ascending]::after{border-top-color:transparent;border-bottom-color:currentColor;margin:-4px 0 0}
+.flags{display:flex;gap:4px;flex-wrap:wrap}
+.status-cell{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.phone-only{display:none}
+/* The message cell takes whatever width the other columns leave: subject on top, sender beneath. */
+.table td.cell-msg{width:100%;max-width:0}
+.cell-stack{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:3px}
+.cell-stack>*{min-width:0;max-width:100%}
+.cell-stack .uti.trunc{max-width:100%}
+.cell-link{display:block;text-decoration:none}
+.cell-link .uti{color:var(--accent)}
+.cell-link:hover .uti,.cell-link:focus-visible .uti{text-decoration:underline;text-underline-offset:.18em}
+@media (max-width:760px){
+  .table.stack-sm thead{display:none}
+  .table.stack-sm tr{display:grid;padding:10px var(--s3);border-bottom:1px solid var(--line)}
+  .table.stack-sm td{display:grid;grid-template-columns:7.5em minmax(0,1fr);column-gap:var(--s3);border:0;padding:3px 0;text-align:left!important;justify-items:start}
+  .table.stack-sm td>*{grid-column:2}
+  .table.stack-sm td.no-label{display:flex}
+  .table.stack-sm td::before{content:attr(data-l);grid-column:1;grid-row:1/span 9;color:var(--muted);font-size:12px;padding-top:2px}
+  .table.stack-sm td.no-label::before{display:none}
+  .table.stack-sm td:empty{display:none}
+  /* A row becomes a card: the first cell is the title, the rest run on as one line of detail. */
+  .table.cards thead{display:none}
+  .table.cards,.table.cards tbody{display:block}
+  .table.cards tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--s3);padding:var(--s3) var(--s4);border-bottom:1px solid var(--line)}
+  .table.cards tr:last-child{border-bottom:0}
+  .table.cards tr.clickable:hover{background:var(--surface-2)}
+  .table.cards td{display:block;order:3;width:auto;max-width:none;padding:0;border:0;text-align:left!important}
+  .table.cards td.full{flex:1 0 100%}
+  .table.cards td.t1{order:1}.table.cards td.t2{order:2}
+  .table.cards td.end{order:9;margin-left:auto}
+  .table.cards td.ph-hide,.table.cards td:empty{display:none}
+  .table.cards .uti.trunc{display:inline;white-space:normal;overflow:visible}
+  .phone-only{display:inline}
+}

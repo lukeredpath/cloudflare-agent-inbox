@@ -1,0 +1,9 @@
+/* Command palette. */
+dialog.pal{border:1px solid var(--line-strong);border-radius:var(--radius-l);padding:0;background:var(--surface);color:var(--ink);width:min(560px,calc(100vw - 24px));margin-top:12vh;box-shadow:var(--pop-shadow)}
+dialog.pal::backdrop{background:rgb(10 12 16/.35)}
+.pal input{border:0;border-bottom:1px solid var(--line);width:100%;height:48px;padding:0 var(--s4);background:transparent;color:var(--ink);font:16px var(--font-ui);outline:none}
+.pal ul{list-style:none;margin:0;padding:var(--s2);max-height:50vh;overflow:auto}
+.pal li{display:flex;gap:var(--s2);align-items:center;padding:8px var(--s3);border-radius:var(--radius);cursor:pointer}
+.pal li[aria-selected=true]{background:var(--accent-soft);color:var(--accent)}
+.pal li .k{margin-left:auto;color:var(--muted);font-size:12px}
+.pal .foot{border-top:1px solid var(--line);padding:var(--s2) var(--s4);font-size:12px;color:var(--muted);display:flex;gap:var(--s4);flex-wrap:wrap}

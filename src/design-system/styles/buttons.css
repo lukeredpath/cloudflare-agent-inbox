@@ -1,0 +1,13 @@
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:var(--control-h);padding:0 var(--s3);border-radius:var(--radius);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:500 14px var(--font-ui);cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn:hover{background:var(--surface-2)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent);filter:brightness(1.08)}
+.btn-danger{background:var(--danger);border-color:var(--danger);color:var(--danger-ink)}
+.btn-danger:hover{background:var(--danger);filter:brightness(1.08)}
+.btn-danger-quiet{color:var(--danger)}
+.btn-ghost{border-color:transparent;background:transparent}
+.btn-sm{height:28px;padding:0 var(--s2);font-size:13px}
+.btn-icon{width:var(--control-h);padding:0}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+@media (max-width:760px){.btn{height:44px}.btn-sm{height:36px}.btn-icon{width:44px}}

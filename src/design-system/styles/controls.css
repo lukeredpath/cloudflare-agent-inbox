@@ -1,0 +1,15 @@
+/* Toolbars, segmented buttons and inputs. */
+.toolbar{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;padding:var(--s3) var(--s4);border-bottom:1px solid var(--line)}
+.toolbar .grow{flex:1 1 200px}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:0 var(--s3);height:calc(var(--control-h) - 2px);display:flex;align-items:center;font-weight:500;color:var(--muted);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+.seg button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.input,.select,.textarea{height:var(--control-h);border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);color:var(--ink);font:14px var(--font-ui);padding:0 var(--s3);width:100%}
+.select{appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer;background-image:linear-gradient(45deg,transparent calc(50% - .9px),var(--muted) calc(50% - .9px),var(--muted) calc(50% + .9px),transparent calc(50% + .9px)),linear-gradient(-45deg,transparent calc(50% - .9px),var(--muted) calc(50% - .9px),var(--muted) calc(50% + .9px),transparent calc(50% + .9px));background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.select::-ms-expand{display:none}
+.textarea{height:auto;min-height:88px;padding:var(--s2) var(--s3);font-family:var(--font-mono);font-size:13px;resize:vertical}
+.input-search{position:relative}.input-search svg{position:absolute;left:10px;top:50%;translate:0 -50%;color:var(--muted)}
+.input-search .input{padding-left:32px}
+@media (max-width:760px){.input,.select{height:44px;font-size:16px}.textarea{font-size:16px}.seg button{height:42px}}

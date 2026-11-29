@@ -346,7 +346,7 @@ export function Shell({ route, children }: { route: Route; children: ComponentCh
       <button class="btn skip" type="button" onClick={() => main.current?.focus()}>
         Skip to content
       </button>
-      <div id="app">
+      <div class="shell">
         <header class="topbar">
           <button
             ref={menuButton}
