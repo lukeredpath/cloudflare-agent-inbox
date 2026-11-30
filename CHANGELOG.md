@@ -3,11 +3,7 @@
 Releases are 0.x while the project is experimental: any release can contain breaking
 changes. Each one is listed here.
 
-## Unreleased
-
-- The admin's design system moved out of this repository into
-  [Trestle](https://github.com/lukeredpath/trestle). The admin looks the same.
-- The main panel no longer gets a blue focus outline when you move to a new screen.
+## 0.4.0 (2026-11-30)
 
 ### Added
 
@@ -44,6 +40,12 @@ changes. Each one is listed here.
   no top bar: the brand and the `Go to…` button sit at the top of the navigation and the
   signed-in address at its foot, and only the content panel scrolls. Phones keep the top bar
   and drop-down menu.
+- The admin's design system moved out of this repository into
+  [Trestle](https://github.com/lukeredpath/trestle). The admin looks the same.
+
+### Fixed
+
+- The main panel no longer gets a blue focus outline when you move to a new screen.
 
 ## 0.3.0 (2026-11-20)
 
