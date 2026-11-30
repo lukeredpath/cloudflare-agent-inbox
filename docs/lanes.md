@@ -84,6 +84,8 @@ npm run cli -- lanes update statements --block-sender '*@alerts.example.net'
 - It matches the **original sender**: the From address of a message forwarded by a
   rule, or the sender of the inner message when you forward one as an attachment. The
   envelope sender, which is your forwarding mailbox, is never checked.
+- It applies to mail that arrives by email, not to messages filed through
+  [HTTP ingest](ingest.md).
 - Blocking happens after authentication, so it cannot be used to find a lane. The
   message is dropped without a bounce and logged as `sender_blocked` in
   `rejections list`. Nothing is stored.

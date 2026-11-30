@@ -116,11 +116,13 @@ await fetch(`https://ingest.example.com${path}`, {
 
 1. Cloudflare Access rejects a request without a valid service token before the Worker runs.
    The Worker checks the Access token again and fails closed (403).
+   Only then is the path checked (404, 405).
 2. The key exists, is not revoked and belongs to the lane in the URL.
 3. The timestamp is within 300 seconds of the Worker's clock, either way.
-4. The signature matches, compared in constant time (`crypto.subtle.verify`).
+4. The signature matches, compared in constant time (`crypto.subtle.verify`). A body over
+   25 MB is refused with 413 before it is read.
 5. Only signed requests count towards the rate limit of 60 a minute per key
-   (`INGEST_LIMITER`).
+   (`INGEST_LIMITER`). Without that binding nothing is limited.
 6. The content type, the lane's state and size limit, and parsing: the body must be an email
    with a `From` and a `Message-ID`. Attachments must pass the lane's policy, exactly as for
    mail that arrives by email.
@@ -128,6 +130,11 @@ await fetch(`https://ingest.example.com${path}`, {
 Every failure in steps 2 to 4 gets the same `401 {"error":"unauthorized"}`, so a caller
 learns nothing about which check failed. The log line records which one (see
 [operations.md](operations.md)).
+
+The lane's sender checks do not apply on this path: its allowed senders, forwarded-from
+rules and blocked senders are all for mail that arrives by email, where the key and the
+Access token stand in for DKIM. Refused requests are not written to the rejection log
+(`rejections list`), only to the `ingest` log event, with the reason.
 
 ## Responses
 
@@ -137,13 +144,14 @@ learns nothing about which check failed. The log line records which one (see
 | `200` | `{"id": "…", "duplicate": true}` | Already stored: the same lane, `Message-ID` and body. Nothing new is stored |
 | `401` | `{"error": "unauthorized"}` | Key, timestamp or signature failed |
 | `403` | `{"error": "forbidden"}` | No valid Access token |
-| `404`, `405` | | Not `POST /ingest/lanes/<slug>` |
+| `404`, `405` | `{"error": "not found"}`, `{"error": "method not allowed"}` | Not `POST /ingest/lanes/<slug>` |
 | `409` | `{"error": "lane paused"}` | The lane is paused |
 | `413` | `{"error": "too large"}` | Over 25 MB or the lane's limit |
-| `415` | | Not `message/rfc822` |
-| `422` | `{"error": "parse_error" \| "attachment_not_allowed"}` | Not a usable email, or an attachment the lane does not accept |
+| `415` | `{"error": "content type must be message/rfc822"}` | Not `message/rfc822` |
+| `422` | `{"error": "parse_error" \| "attachment_not_allowed"}` | Not a usable email (no `From` or `Message-ID`, for example), or an attachment the lane does not accept |
 | `429` | `{"error": "rate limited"}` | Over 60 a minute for this key; retry after a minute |
-| `503` | | Ingest is not configured, or Access's keys could not be fetched |
+| `503` | `{"error": "not configured" \| "unavailable"}` | Ingest is not configured, or Access's keys could not be fetched |
+| `500` | `{"error": "internal error"}` | The message could not be stored; send it again |
 
 A repeat with the same `Message-ID` but a different body is stored as a new message.
 

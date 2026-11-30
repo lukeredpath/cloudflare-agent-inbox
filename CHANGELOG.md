@@ -44,9 +44,6 @@ changes. Each one is listed here.
   no top bar: the brand and the `Go to…` button sit at the top of the navigation and the
   signed-in address at its foot, and only the content panel scrolls. Phones keep the top bar
   and drop-down menu.
-- The admin's styles and shared components now live in a self-contained design system,
-  `src/design-system` (see its README), with Agent Inbox's look as a theme on a neutral base.
-  Nothing else changes in how it looks or works.
 
 ## 0.3.0 (2026-11-20)
 

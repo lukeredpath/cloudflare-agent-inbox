@@ -41,6 +41,7 @@ fetch() handler
    MCP host    /mcp/agent    bearer tokens, scoped to granted lanes
    share host  /s/<token>    short-lived download links
    admin host  (optional)    the admin interface, behind Cloudflare Access
+   ingest host (optional)    POST /ingest/lanes/<slug>, signed, behind Access
 
 scheduled() ─► retention purge, expired links, old rejections
 
