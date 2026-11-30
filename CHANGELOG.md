@@ -7,6 +7,7 @@ changes. Each one is listed here.
 
 - The admin's design system moved out of this repository into
   [Trestle](https://github.com/lukeredpath/trestle). The admin looks the same.
+- The main panel no longer gets a blue focus outline when you move to a new screen.
 
 ### Added
 

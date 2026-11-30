@@ -21,7 +21,7 @@
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.8.3",
     "@cloudflare/workers-types": "^5.20261117.1",
-    "@lukeredpath/trestle": "github:lukeredpath/trestle#09d7efacdde62e99c199e3f7968649addedf03c8",
+    "@lukeredpath/trestle": "github:lukeredpath/trestle#2e4b8adabdf6650eb8fb5a2da5156c879c427d10",
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^22.20.5",
     "playwright-core": "^1.65.1",
@@ -34,7 +34,7 @@
   "allowScripts": {
     "esbuild@0.28.2": true,
     "workerd@1.20261116.1": true,
-    "github:lukeredpath/trestle#09d7efacdde62e99c199e3f7968649addedf03c8": true
+    "github:lukeredpath/trestle#2e4b8adabdf6650eb8fb5a2da5156c879c427d10": true
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
